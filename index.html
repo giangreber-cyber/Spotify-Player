@@ -95,15 +95,47 @@
       transform: scale(1.02);
     }
 
-    .meta-and-controls {
+    /* Rechte Spalte: oben Live-Uhr, unten der Player */
+    .right-column {
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      gap: 18px;
+      justify-content: space-between;
+      height: 100%;
       min-width: 0;
       max-width: 720px;
       width: 100%;
       justify-self: center;
+      padding: clamp(4px, 1vw, 12px) 0;
+    }
+
+    .clock-header {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 2px;
+    }
+
+    .live-clock {
+      font-size: clamp(2.1rem, 5vw, 3.8rem);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    .live-date {
+      font-size: clamp(0.8rem, 1.3vw, 0.95rem);
+      color: var(--text-muted);
+    }
+
+    .meta-and-controls {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: 16px;
+      min-width: 0;
+      width: 100%;
     }
 
     .top-bar {
@@ -442,6 +474,10 @@
       .cover-frame {
         width: min(68vw, 34vh);
       }
+      .right-column {
+        gap: 18px;
+        height: auto;
+      }
     }
   </style>
 </head>
@@ -456,84 +492,91 @@
       </div>
     </div>
 
-    <section class="meta-and-controls">
-      <div class="top-bar">
-        <div class="status-pill">
-          <span class="status-dot"></span>
-          <span id="mode-label">Demo-Modus</span>
+    <div class="right-column">
+      <header class="clock-header" aria-label="Aktuelle Uhrzeit">
+        <div id="live-clock" class="live-clock">--:--</div>
+        <div id="live-date" class="live-date"></div>
+      </header>
+
+      <section class="meta-and-controls">
+        <div class="top-bar">
+          <div class="status-pill">
+            <span class="status-dot"></span>
+            <span id="mode-label">Demo-Modus</span>
+          </div>
+          <div class="top-actions">
+            <button id="fullscreen-btn" class="icon-action" type="button">Vollbild</button>
+            <button id="settings-btn" class="icon-action" type="button">Spotify / Settings</button>
+          </div>
         </div>
-        <div class="top-actions">
-          <button id="fullscreen-btn" class="icon-action" type="button">Vollbild</button>
-          <button id="settings-btn" class="icon-action" type="button">Spotify / Settings</button>
+
+        <div class="track-info">
+          <div id="track-title" class="track-title">Midnight Horizon</div>
+          <div id="track-artist" class="track-artist">Nova Echo</div>
+          <div id="track-album" class="track-album">Neon Signals</div>
         </div>
-      </div>
 
-      <div class="track-info">
-        <div id="track-title" class="track-title">Midnight Horizon</div>
-        <div id="track-artist" class="track-artist">Nova Echo</div>
-        <div id="track-album" class="track-album">Neon Signals</div>
-      </div>
-
-      <div class="progress-block">
-        <div class="progress-bar">
-          <div id="progress-fill" class="progress-fill"></div>
+        <div class="progress-block">
+          <div class="progress-bar">
+            <div id="progress-fill" class="progress-fill"></div>
+          </div>
+          <div class="time-row">
+            <span id="time-elapsed">01:12</span>
+            <span id="time-total">03:45</span>
+          </div>
         </div>
-        <div class="time-row">
-          <span id="time-elapsed">01:12</span>
-          <span id="time-total">03:45</span>
+
+        <div class="controls" aria-label="Wiedergabesteuerung">
+          <button id="shuffle-btn" class="ctrl-btn" type="button" title="Shuffle" aria-label="Shuffle">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 3 21 3 21 8"></polyline>
+              <line x1="4" y1="20" x2="21" y2="3"></line>
+              <polyline points="21 16 21 21 16 21"></polyline>
+              <line x1="15" y1="15" x2="21" y2="21"></line>
+              <line x1="4" y1="4" x2="9" y2="9"></line>
+            </svg>
+          </button>
+
+          <button id="prev-btn" class="ctrl-btn" type="button" title="Zurück" aria-label="Zurück">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"></path>
+            </svg>
+          </button>
+
+          <button id="play-btn" class="ctrl-btn play-btn" type="button" title="Play / Pause" aria-label="Play / Pause">
+            <svg id="play-icon" width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M8 5v14l11-7z"></path>
+            </svg>
+            <svg id="pause-icon" width="26" height="26" viewBox="0 0 24 24" fill="currentColor" style="display:none;">
+              <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"></path>
+            </svg>
+          </button>
+
+          <button id="next-btn" class="ctrl-btn" type="button" title="Weiter" aria-label="Weiter">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"></path>
+            </svg>
+          </button>
         </div>
-      </div>
 
-      <div class="controls" aria-label="Wiedergabesteuerung">
-        <button id="shuffle-btn" class="ctrl-btn" type="button" title="Shuffle" aria-label="Shuffle">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="16 3 21 3 21 8"></polyline>
-            <line x1="4" y1="20" x2="21" y2="3"></line>
-            <polyline points="21 16 21 21 16 21"></polyline>
-            <line x1="15" y1="15" x2="21" y2="21"></line>
-            <line x1="4" y1="4" x2="9" y2="9"></line>
-          </svg>
-        </button>
-
-        <button id="prev-btn" class="ctrl-btn" type="button" title="Zurück" aria-label="Zurück">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"></path>
-          </svg>
-        </button>
-
-        <button id="play-btn" class="ctrl-btn play-btn" type="button" title="Play / Pause" aria-label="Play / Pause">
-          <svg id="play-icon" width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M8 5v14l11-7z"></path>
-          </svg>
-          <svg id="pause-icon" width="26" height="26" viewBox="0 0 24 24" fill="currentColor" style="display:none;">
-            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"></path>
-          </svg>
-        </button>
-
-        <button id="next-btn" class="ctrl-btn" type="button" title="Weiter" aria-label="Weiter">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"></path>
-          </svg>
-        </button>
-      </div>
-
-      <div class="volume-row" aria-label="Lautstärke">
-        <button id="mute-btn" class="vol-icon-btn" type="button" title="Stumm / Ton an" aria-label="Stumm / Ton an">
-          <svg id="vol-high-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
-          </svg>
-          <svg id="vol-mute-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
-            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-            <line x1="23" y1="9" x2="17" y2="15"></line>
-            <line x1="17" y1="9" x2="23" y2="15"></line>
-          </svg>
-        </button>
-        <input id="volume-slider" class="volume-slider" type="range" min="0" max="100" value="70" aria-label="Lautstärkepegel" />
-        <span id="volume-label" class="vol-value">70%</span>
-      </div>
-    </section>
+        <div class="volume-row" aria-label="Lautstärke">
+          <button id="mute-btn" class="vol-icon-btn" type="button" title="Stumm / Ton an" aria-label="Stumm / Ton an">
+            <svg id="vol-high-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+            <svg id="vol-mute-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="23" y1="9" x2="17" y2="15"></line>
+              <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+          </button>
+          <input id="volume-slider" class="volume-slider" type="range" min="0" max="100" value="70" aria-label="Lautstärkepegel" />
+          <span id="volume-label" class="vol-value">70%</span>
+        </div>
+      </section>
+    </div>
   </main>
 
   <div id="settings-modal" class="modal-backdrop" role="dialog" aria-modal="true">
@@ -590,6 +633,8 @@
     const el = {
       bgLayer: document.getElementById("bg-layer"),
       coverImg: document.getElementById("cover-img"),
+      liveClock: document.getElementById("live-clock"),
+      liveDate: document.getElementById("live-date"),
       modeLabel: document.getElementById("mode-label"),
       trackTitle: document.getElementById("track-title"),
       trackArtist: document.getElementById("track-artist"),
@@ -615,6 +660,19 @@
       clientIdInput: document.getElementById("client-id-input"),
       loginSpotifyBtn: document.getElementById("login-spotify-btn")
     };
+
+    function updateClock() {
+      const now = new Date();
+      el.liveClock.textContent = now.toLocaleTimeString("de-CH", {
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+      el.liveDate.textContent = now.toLocaleDateString("de-CH", {
+        weekday: "short",
+        day: "2-digit",
+        month: "short"
+      });
+    }
 
     function formatTime(ms) {
       const totalSec = Math.max(0, Math.floor(ms / 1000));
@@ -946,7 +1004,9 @@
       await startSpotifyLogin(cid);
     });
 
-    // Tick für Fortschrittsanzeige
+    // Tick für Uhr und Fortschrittsanzeige
+    setInterval(updateClock, 1000);
+
     setInterval(() => {
       if (!state.isPlaying) return;
       state.positionMs = Math.min(state.durationMs, state.positionMs + 1000);
@@ -958,6 +1018,7 @@
 
     // Init
     (async function init() {
+      updateClock();
       renderVolumeState();
       renderShuffleState();
       renderPlayState();
