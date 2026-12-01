@@ -113,6 +113,12 @@
       gap: 12px;
     }
 
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
     .status-pill {
       display: inline-flex;
       align-items: center;
@@ -456,7 +462,10 @@
           <span class="status-dot"></span>
           <span id="mode-label">Demo-Modus</span>
         </div>
-        <button id="settings-btn" class="icon-action" type="button">Spotify / Settings</button>
+        <div class="top-actions">
+          <button id="fullscreen-btn" class="icon-action" type="button">Vollbild</button>
+          <button id="settings-btn" class="icon-action" type="button">Spotify / Settings</button>
+        </div>
       </div>
 
       <div class="track-info">
@@ -599,6 +608,7 @@
       volMuteIcon: document.getElementById("vol-mute-icon"),
       volumeSlider: document.getElementById("volume-slider"),
       volumeLabel: document.getElementById("volume-label"),
+      fullscreenBtn: document.getElementById("fullscreen-btn"),
       settingsBtn: document.getElementById("settings-btn"),
       modal: document.getElementById("settings-modal"),
       closeModalBtn: document.getElementById("close-modal-btn"),
@@ -659,6 +669,36 @@
         state.lastNonZeroVolume = v;
         localStorage.setItem("np_last_vol", String(v));
       }
+    }
+
+    function isFullscreenActive() {
+      return Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+    }
+
+    function updateFullscreenLabel() {
+      if (el.fullscreenBtn) {
+        el.fullscreenBtn.textContent = isFullscreenActive() ? "Beenden" : "Vollbild";
+      }
+    }
+
+    async function toggleFullscreen() {
+      const root = document.documentElement;
+      try {
+        if (!isFullscreenActive()) {
+          if (root.requestFullscreen) {
+            await root.requestFullscreen();
+          } else if (root.webkitRequestFullscreen) {
+            root.webkitRequestFullscreen();
+          }
+        } else if (document.exitFullscreen) {
+          await document.exitFullscreen();
+        } else if (document.webkitExitFullscreen) {
+          document.webkitExitFullscreen();
+        }
+      } catch (_) {
+        // Ignorieren, falls Browser-Vollbild blockiert wird
+      }
+      updateFullscreenLabel();
     }
 
     function loadDemoTrack(index) {
@@ -830,6 +870,10 @@
     }
 
     // Event Listener
+    el.fullscreenBtn.addEventListener("click", toggleFullscreen);
+    document.addEventListener("fullscreenchange", updateFullscreenLabel);
+    document.addEventListener("webkitfullscreenchange", updateFullscreenLabel);
+
     el.shuffleBtn.addEventListener("click", async () => {
       const nextShuffle = !state.shuffle;
       state.shuffle = nextShuffle;
@@ -917,6 +961,7 @@
       renderVolumeState();
       renderShuffleState();
       renderPlayState();
+      updateFullscreenLabel();
       loadDemoTrack(0);
 
       const urlParams = new URLSearchParams(window.location.search);
