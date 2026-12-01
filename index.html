@@ -8,11 +8,11 @@
     :root {
       --bg-dark: #090b0f;
       --text-main: #f4f6f9;
-      --text-muted: rgba(244, 246, 249, 0.68);
+      --text-muted: rgba(244, 246, 249, 0.78);
       --accent: #1db954;
       --panel-bg: rgba(18, 22, 28, 0.72);
-      --panel-border: rgba(255, 255, 255, 0.12);
-      --track-bg: rgba(255, 255, 255, 0.18);
+      --panel-border: rgba(255, 255, 255, 0.14);
+      --track-bg: rgba(255, 255, 255, 0.2);
     }
 
     * {
@@ -95,12 +95,12 @@
       transform: scale(1.02);
     }
 
-    /* Desktop/Landscape: Uhr oben rechts fixiert */
+    /* Uhr oben rechts klar sichtbar und gut kontrastiert */
     .clock-header {
       position: fixed;
-      top: clamp(16px, 3vw, 32px);
-      right: clamp(20px, 4vw, 44px);
-      z-index: 5;
+      top: clamp(14px, 3vw, 32px);
+      right: clamp(16px, 4vw, 44px);
+      z-index: 10;
       display: flex;
       flex-direction: column;
       align-items: flex-end;
@@ -109,17 +109,21 @@
     }
 
     .live-clock {
-      font-size: clamp(2.1rem, 5vw, 3.8rem);
+      font-size: clamp(1.9rem, 5vw, 3.8rem);
       font-weight: 700;
       line-height: 1;
       letter-spacing: -0.02em;
+      color: #ffffff;
+      opacity: 1;
       font-variant-numeric: tabular-nums;
-      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85), 0 0 2px rgba(0, 0, 0, 0.95);
     }
 
     .live-date {
-      font-size: clamp(0.8rem, 1.3vw, 0.95rem);
-      color: var(--text-muted);
+      font-size: clamp(0.76rem, 1.3vw, 0.95rem);
+      color: rgba(255, 255, 255, 0.88);
+      opacity: 1;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.85);
     }
 
     .meta-and-controls {
@@ -215,7 +219,7 @@
 
     .track-album {
       font-size: clamp(0.85rem, 1.4vw, 1rem);
-      color: rgba(244, 246, 249, 0.5);
+      color: rgba(244, 246, 249, 0.56);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -276,7 +280,7 @@
       background: transparent;
       color: var(--text-main);
       cursor: pointer;
-      opacity: 0.85;
+      opacity: 0.88;
       transition: opacity 0.2s ease, transform 0.15s ease, background 0.2s ease, color 0.2s ease;
     }
 
@@ -457,56 +461,133 @@
       cursor: pointer;
     }
 
-    /* Mobile: Uhr im Fluss oben halten, damit sie nie über Buttons/Settings rutscht */
-    @media (max-width: 900px) {
-      html, body {
-        overflow-y: auto;
-        height: auto;
-        min-height: 100%;
-      }
-
+    /* Querformat auf dem Handy (z. B. P30 lite im Ständer): alles auf einem Bildschirm ohne Scrollen */
+    @media (max-width: 960px) and (orientation: landscape) {
       .clock-header {
-        position: static;
-        width: 100%;
-        align-items: center;
-        text-align: center;
-        padding: 16px 18px 4px;
+        top: 10px;
+        right: 16px;
       }
 
       .live-clock {
-        font-size: clamp(2rem, 8.5vw, 2.8rem);
+        font-size: 1.55rem;
+      }
+
+      .live-date {
+        font-size: 0.72rem;
       }
 
       .player-shell {
-        height: auto;
-        min-height: calc(100vh - 86px);
-        grid-template-columns: 1fr;
-        grid-template-rows: auto auto;
-        align-content: start;
+        grid-template-columns: minmax(130px, 30vw) 1fr;
         gap: 16px;
-        padding: 10px 18px 28px;
+        padding: 12px 16px;
       }
 
       .cover-stage {
-        max-height: none;
-        height: auto;
+        max-height: 82vh;
       }
 
       .cover-frame {
-        width: min(64vw, 250px);
+        width: min(100%, 76vh);
+        border-radius: 16px;
       }
 
       .meta-and-controls {
+        gap: 8px;
+        padding-top: 22px;
+      }
+
+      .track-title {
+        font-size: 1.25rem;
+      }
+
+      .track-artist {
+        font-size: 0.9rem;
+      }
+
+      .track-album {
+        display: none;
+      }
+
+      .controls {
+        gap: 14px;
+        margin-top: 0;
+      }
+
+      .ctrl-btn {
+        width: 38px;
+        height: 38px;
+      }
+
+      .play-btn {
+        width: 48px;
+        height: 48px;
+      }
+
+      .volume-row {
+        max-width: 280px;
+        gap: 8px;
+      }
+    }
+
+    /* Hochformat auf dem Handy: ebenfalls ohne Scrollen auf einen Screen gepasst, Uhr oben rechts mit genug Platz */
+    @media (max-width: 720px) and (orientation: portrait) {
+      .clock-header {
+        top: 12px;
+        right: 14px;
+      }
+
+      .live-clock {
+        font-size: 1.65rem;
+      }
+
+      .live-date {
+        font-size: 0.72rem;
+      }
+
+      .player-shell {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr;
+        gap: 10px;
+        padding: 58px 16px 14px;
+      }
+
+      .cover-stage {
+        max-height: 34vh;
+      }
+
+      .cover-frame {
+        width: min(52vw, 32vh);
+        border-radius: 16px;
+      }
+
+      .meta-and-controls {
+        gap: 10px;
+      }
+
+      .track-title {
+        font-size: 1.35rem;
+      }
+
+      .track-artist {
+        font-size: 0.95rem;
+      }
+
+      .track-album {
+        font-size: 0.8rem;
+      }
+
+      .controls {
         gap: 14px;
       }
 
-      .top-bar {
-        flex-wrap: wrap;
-        gap: 8px;
+      .ctrl-btn {
+        width: 40px;
+        height: 40px;
       }
 
-      .top-actions {
-        flex-wrap: wrap;
+      .play-btn {
+        width: 52px;
+        height: 52px;
       }
     }
   </style>
